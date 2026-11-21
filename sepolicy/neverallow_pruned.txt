@@ -1,3 +1,4 @@
 # Rules removed from the generated policy because they violate a neverallow of the included policy sources.
+# Removing a rule makes the policy compile; it does NOT mean the service works without it. Review each one.
 # Written by tools/regen_sepolicy.py
 unsignedhexlpservice.te: allow vendor_unsignedhexlpservice vendor_qdsp_device:chr_file { ioctl read };  ==>  (removed)

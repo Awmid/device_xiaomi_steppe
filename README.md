@@ -1,9 +1,11 @@
 # Device tree for Redmi 17 5G (`steppe`)
 
-LineageOS 23.2 (Android 16) device tree for the Redmi 17 5G, Snapdragon 4 Gen 5 (`SM4850`, platform `malabar`).
+LineageOS 24.0 (Android 17) device tree for the Redmi 17 5G, Snapdragon 4 Gen 5 (`SM4850`, platform `malabar`). This is the `lineage-24.0` branch; the Android 16 tree is the `lineage-23.2-undone` branch. The stock Android 17 firmware still carries an Android 16 vendor partition (vendor API level 36, same GKI `android16-6.12` kernel branch), so the hardware side is nearly unchanged from the Android 16 tree.
 
 > **Status: early development. Nothing has been built or booted yet.**
 > Everything below was checked statically (file-by-file comparison against the stock firmware dump, a local sepolicy compile, VINTF and Makefile reference checks). No ROM source has been synced and the bootloader is still locked, so there is no runtime evidence of any kind. Treat every "done" as "done on paper".
+
+> **Android 17 branch:** `WfdCommon.jar` in `vendor_xiaomi_steppe` is the stock jar, because `blob-patches/WfdCommon.patch` needs Java to apply (re-run `extract-files.py` on a machine with Java). `libprotobuf-cpp-full-6.33.5`, `libaudiobase` and the audio/graphics V5/V7 AIDL types are expected from the Android 17 AOSP base. `lineage_steppe.mk` build fingerprint is derived from the stock version string, not read from a running Android 17 phone.
 
 ## Device
 
@@ -16,28 +18,28 @@ LineageOS 23.2 (Android 16) device tree for the Redmi 17 5G, Snapdragon 4 Gen 5 
 | Boot scheme | Header v4, `vendor_boot` ramdisk (LZ4), `init_boot`, separate `recovery` partition |
 | Partitions | Virtual A/B with compression, `super` = 10200547328 bytes, filesystems EROFS (matches stock) |
 | Display | 320 dpi |
-| Stock reference | `OS3.0.313.0.WAVMIXM` global OTA |
+| Stock reference | `OS4.0.3.0.XAVMIXM` global OTA (Android 17, `CP2A.260605.016`); its vendor partition is still `BQ2A.260402.002` / `OS4.0.1.1` |
 
 ## Repositories
 
 | Repo | Branch | Purpose |
 |---|---|---|
-| `device_xiaomi_steppe` (this repo) | `lineage-23.2-undone` | BoardConfig, makefiles, props, rootdir, VINTF, sepolicy, tools |
-| `device_xiaomi_steppe_kernel` | `main` | Prebuilt kernel, DTBs, DTBO, GKI modules, kernel headers |
-| `vendor_xiaomi_steppe` | `main` | Extracted proprietary blobs |
-| `hardware_qcom-caf_common` (fork) | `lineage-23.2` | LineageOS qcom-caf common plus `malabar` added to the UM 6.6 family |
+| `device_xiaomi_steppe` (this repo) | `lineage-24.0` | BoardConfig, makefiles, props, rootdir, VINTF, sepolicy, tools |
+| `device_xiaomi_steppe_kernel` | `lineage-24.0` | Prebuilt kernel, DTBs, DTBO, GKI modules, kernel headers |
+| `vendor_xiaomi_steppe` | `lineage-24.0` | Extracted proprietary blobs |
+| `hardware_qcom-caf_common` (fork) | `lineage-24.0` | LineageOS qcom-caf common plus `malabar` added to the UM 6.6 family |
 
 The manifest is at `local_manifests/steppe.xml` and is versioned in this repo. On the first sync, download the raw file into `.repo/local_manifests/` (the command is in the file header), because `repo` cannot read it from a project it has not synced yet.
 
-References are always the **`lineage-23.2`** branches of the reference trees (Xiaomi `spring`, Xiaomi `peridot`, qcom-caf sm8750), never the default `lineage-24.0` branches. Android 17 comes later, after Android 16 works.
+References for this branch are the **`lineage-24.0`** branches of the reference trees (Xiaomi `peridot`, Xiaomi `spring`, qcom-caf sm8750). The Android 16 branch keeps using the `lineage-23.2` references.
 
 ## How the Qualcomm side is wired
 
-Lineage 23.2 ships no qcom-caf platform for `malabar`. The forked `hardware_qcom-caf_common` maps `malabar` to the UM 6.6 family, so `QCOM_HARDWARE_VARIANT` resolves to `sm8750`, the newest platform in Lineage 23.2. Display and audio stay blob-provided on purpose, because the stock display stack is newer than any Lineage source and is Xiaomi-modified. Device sepolicy uses the `canoe` policy directory from `sepolicy_vndr`, which is a best guess at the closest policy.
+Lineage 24.0 ships no qcom-caf platform for `malabar`. The forked `hardware_qcom-caf_common` maps `malabar` to the UM 6.6 family, so `QCOM_HARDWARE_VARIANT` resolves to `sm8750`, the same mapping as on Lineage 23.2. Display and audio stay blob-provided on purpose, because the stock display stack is newer than any Lineage source and is Xiaomi-modified. Device sepolicy uses the `canoe` policy directory from `sepolicy_vndr`, which is a best guess at the closest policy.
 
 ## Done (static only)
 
-- Kernel, DTBs, DTBO and all GKI modules packaged from the stock dump. The kernel, DTBs and DTBO hashes match stock, and all 314 + 283 + 103 modules are byte-identical.
+- Kernel, DTBs, DTBO and all GKI modules packaged from the stock Android 17 dump (`6.12.69-android16-6-g014ca48a80ee`). The kernel, DTBs and DTBO hashes match stock, and all 322 + 284 + 103 modules are byte-identical.
 - BoardConfig and `device.mk` structure, EROFS filesystems and fstab aligned with stock, AVB structure and rollback indexes pinned to stock values.
 - Blob extraction (`extract-files.py`, `proprietary-files.txt`) with shims and fixups. The vendor `Android.bp` has no duplicate module names.
 - VINTF manifests, SKU manifests and the device compatibility matrix from stock. Framework matrices checked by HAL name.
@@ -63,7 +65,7 @@ Lineage 23.2 ships no qcom-caf platform for `malabar`. The forked `hardware_qcom
 
 ## Before any test boot
 
-1. **Update the phone to `OS3.0.313.0.WAVMIXM`.** All blobs and the kernel prebuilts come from that build, and a phone on `OS3.0.311` does not match them.
+1. **Update the phone to `OS4.0.3.0.XAVMIXM`.** All blobs and the kernel prebuilts come from that build, and a phone on an older build does not match them.
 2. **Respect anti-rollback.** `fastboot` reports `anti:1`. Never flash firmware or images from a different build than the one installed.
 3. **Make extra sure the `recovery` isnt added in OTA partition flashing in the first tests.** you need a working safety net for anything going wrong
 
@@ -86,7 +88,7 @@ A free build service is no longer available, so the first-build route is undecid
 
 ## Rules for contributors
 
-- References are always the `lineage-23.2` branches.
+- References on this branch are the `lineage-24.0` branches; on the Android 16 branch they are `lineage-23.2`.
 - Do not dedupe the kernel module load lists. The duplicates are identical to stock.
 - Do not use the security-patch timestamp for AVB rollback indexes. They are pinned to stock.
 - Do not re-add `recovery` to the OTA partition list before the tree is proven working.

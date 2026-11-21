@@ -11,6 +11,8 @@ vendor.mi_ric.io.ctrl                              u:object_r:vendor_mi_ric_prop
 vendor.mi_ric.io.starttime                         u:object_r:vendor_mi_ric_prop:s0
 vendor.mi_ric.io.worktime                          u:object_r:vendor_mi_ric_prop:s0
 vendor.mi_ric.io.workgap                           u:object_r:vendor_mi_ric_prop:s0
+vendor.mi_ric.initialized                          u:object_r:vendor_mi_ric_prop:s0
+vendor.mi_ric.start				   u:object_r:vendor_mi_ric_prop:s0
 vendor.ffu.is.valid     u:object_r:vendor_ffu_prop:s0
 vendor.ffu.is.start     u:object_r:vendor_ffu_prop:s0
 ro.boot.cpuid                            u:object_r:vendor_cpuid_prop:s0
@@ -189,6 +191,8 @@ ro.vendor.display.update_dbi_by_temperature        u:object_r:vendor_displayfeat
 ro.vendor.display.update_gray_by_temperature        u:object_r:vendor_displayfeature_prop:s0
 ro.vendor.mi_sf.video_or_camera_fps.support   u:object_r:vendor_displayfeature_prop:s0
 persist.vendor.sensor.mischeck          u:object_r:vendor_mischeck_prop:s0
+persist.vendor.uniperf.debug.loglevel u:object_r:vendor_uniperf_debug:s0
+persist.vendor.uniperf.debug.trace u:object_r:vendor_uniperf_debug:s0
 persist.vendor.sys.fp.        u:object_r:vendor_fp_prop:s0
 ro.hardware.fp.               u:object_r:vendor_fp_prop:s0
 vendor.fps_hal.               u:object_r:vendor_fp_prop:s0
@@ -204,10 +208,10 @@ persist.vendor.hypsys_vendor.s3start_count  u:object_r:vendor_minidump_prop:s0
 persist.vendor.stability.  u:object_r:vendor_persist_stability:s0
 persist.vendor.stability.hyper_clto.    u:object_r:vendor_stability_prop:s0
 persist.vendor.sys.stability.    u:object_r:vendor_stability_prop:s0
-vendor.blackbox.vmin_reboot_count    u:object_r:vendor_minidump_prop:s0
-vendor.blackbox.vmin_adj_vol_value   u:object_r:vendor_minidump_prop:s0
-vendor.blackbox.vmin_enable    u:object_r:vendor_minidump_prop:s0
-vendor.blackbox.vmin_restore_threshold    u:object_r:vendor_minidump_prop:s0
+vendor.blackbox.vmin_reboot_count    u:object_r:vendor_blackbox_vmin_prop:s0
+vendor.blackbox.vmin_adj_vol_value   u:object_r:vendor_blackbox_vmin_prop:s0
+vendor.blackbox.vmin_enable    u:object_r:vendor_blackbox_vmin_prop:s0
+vendor.blackbox.vmin_restore_threshold    u:object_r:vendor_blackbox_vmin_prop:s0
 persist.vendor.remoteauth.config          u:object_r:vendor_payment_security_prop:s0
 vendor.miface.                  u:object_r:vendor_miface_prop:s0
 ro.vendor.miface.               u:object_r:vendor_miface_prop:s0

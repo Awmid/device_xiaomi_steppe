@@ -24,6 +24,12 @@ REF = os.environ.get("STEPPE_REF", os.path.join(os.path.dirname(TREE), "referenc
 OUT = f"{DEV}/sepolicy/vendor"
 work = os.path.expanduser(sys.argv[sys.argv.index("--work") + 1]) if "--work" in sys.argv else os.path.expanduser("~/sepol_out")
 COMBOS = [("user", "true"), ("userdebug", "true"), ("user", "false"), ("userdebug", "false")]
+# Android 17: the AOSP/QSSI/vndr policy references the early_virtmgr_* types outside is_flag_enabled(), so the policy only compiles with
+# RELEASE_AVF_ENABLE_EARLY_VM on. STEPPE_AVF_OFF_OPTIONAL=1: the avf=false base only has to produce policy.conf (the generator reads it), and the
+# avf=false combinations are not compiled.
+AVF_OFF_OPTIONAL = bool(os.environ.get("STEPPE_AVF_OFF_OPTIONAL"))
+if AVF_OFF_OPTIONAL:
+    COMBOS = [c for c in COMBOS if c[1] == "true"]
 
 
 def check(outdir, base=False):
@@ -45,6 +51,9 @@ if "--no-base" not in sys.argv:
         print("base build", v, a, "...", flush=True)
         o = run_check(v, a, d, base=True)
         if "checkpolicy rc 0" not in o:
+            if AVF_OFF_OPTIONAL and a == "false" and os.path.exists(f"{d}/policy.conf"):
+                print("note: avf=false base does not compile (expected on Android 17), using its policy.conf only")
+                continue
             print(o[:2000]); sys.exit("base policy does not compile - sources/paths changed?")
 
 env = dict(os.environ, SEPOLICY_BASE_CONFS=f"{work}/base")
@@ -96,7 +105,7 @@ CAPS = re.compile(r"policycaps stripped: \[([^\]]*)\]")
 NLMSG = re.compile(r"nlmsg xperm rules stripped: (\d+)")
 quoted = lambda m: re.findall(r"'([^']+)'", m.group(1)) if m else []
 # early_virtmgr: AOSP policy references it even when RELEASE_AVF_ENABLE_EARLY_VM is false (same with --base), so the stub is not ours.
-KNOWN_AOSP_STUBS = {"early_virtmgr"}
+KNOWN_AOSP_STUBS = {"early_virtmgr", "crosvm", "virtualizationmanager", "virtualization_maintenance_service"}  # AVF types owned by AOSP (Android 17 vndr early-vm policy refers to them)
 review = {}
 passed = False
 for rnd in range(8):

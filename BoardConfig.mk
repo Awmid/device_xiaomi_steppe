@@ -116,7 +116,7 @@ PRODUCT_COPY_FILES += \
     $(PREBUILT_PATH)/images/kernel:kernel
 
 # Kernel modules
-GKI_VERSION := 6.12.69-android16-6-g0d80ee00f747-ab15461283-4k
+GKI_VERSION := 6.12.69-android16-6-g014ca48a80ee-ab15889839-4k
 DLKM_MODULES_PATH := $(PREBUILT_PATH)/modules/vendor_dlkm
 RAMDISK_MODULES_PATH := $(PREBUILT_PATH)/modules/vendor_boot
 SYSTEM_DLKM_MODULES_PATH := $(PREBUILT_PATH)/modules/system_dlkm/$(GKI_VERSION)

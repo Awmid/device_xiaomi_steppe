@@ -108,8 +108,8 @@ on early-boot
 
 on boot
     # Allow access to dload sysfs node
-    write /proc/sys/vm/dirty_background_ratio 5
-    write /proc/sys/vm/dirty_ratio 10
+    write /proc/sys/vm/dirty_background_ratio 10
+    write /proc/sys/vm/dirty_ratio 20
     chown root system /sys/kernel/dload/emmc_dload
     chmod 0660 /sys/kernel/dload/emmc_dload
     chown root system /dev/block/bootdevice/by-name/ramdump
@@ -192,7 +192,7 @@ on property:sys.boot_completed=1
     write /sys/block/dm-0/queue/read_ahead_kb 512
     write /sys/block/dm-1/queue/read_ahead_kb 512
     write /sys/block/dm-2/queue/read_ahead_kb 512
-    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/page-cluster 3
     start kernel-boot
     start kernel-post-boot
     start memory-post-boot
@@ -239,3 +239,8 @@ service vendor.modprobe /vendor/bin/vendor_modprobe.sh
     stdio_to_kmsg
     seclabel u:r:vendor_modprobe:s0
     oneshot
+
+on property:persist.sys.stability.node_cache=on
+    write /sys/kernel/node_cache/comp_enable 1
+on property:persist.sys.stability.node_cache=off
+    write /sys/kernel/node_cache/comp_enable 0

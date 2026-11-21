@@ -63,8 +63,10 @@ function configure_read_ahead_kb_values() {
 
 	# Set 128 for <= 4GB &
 	# set 512 for >= 5GB targets.
-	if [ $MemTotal -le 4194304 ]; then
+	if [ $MemTotal -le 6291456 ]; then
 		ra_kb=128
+	elif [ $MemTotal -le 8388608 ]; then
+		ra_kb=256
 	else
 		ra_kb=512
 	fi
@@ -120,7 +122,7 @@ function configure_vm_params() {
 		WatermarkScale=1
 	elif [ $RamSizeGB -gt 3 ] && [ $RamSizeGB -le 6 ]; then
 		# 4GB, 6GB
-		MinFreeKbytes=8192
+		MinFreeKbytes=7522
 		WatermarkScale=20
 	elif [ $RamSizeGB -gt 1 ] && [ $RamSizeGB -le 3 ]; then
 		# 2GB, 3GB
@@ -149,11 +151,11 @@ function configure_memory_parameters() {
 	# Call configure_vm_params after THP configuration
 	configure_vm_params
 
-	echo 130 > /proc/sys/vm/swappiness
+	echo 100 > /proc/sys/vm/swappiness
 
 	# Disable periodic kcompactd wakeups. We do not use THP, so having many
 	# huge pages is not as necessary.
-	echo 0 > /proc/sys/vm/compaction_proactiveness
+	echo 20 > /proc/sys/vm/compaction_proactiveness
 
 
 	if [ -f /sys/devices/soc0/soc_id ]; then
@@ -181,9 +183,7 @@ function configure_memory_parameters() {
 }
 
 configure_memory_parameters
-
 DeviceName=`getprop ro.product.device`
 if [ "$DeviceName" == "steppe" ] ; then
-	sleep 600
 	echo 90 > /proc/sys/vm/watermark_scale_factor
 fi

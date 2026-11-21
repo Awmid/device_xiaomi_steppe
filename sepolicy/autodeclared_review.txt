@@ -1,0 +1,5 @@
+# Workarounds applied by tools/check_sepolicy.py to get the LOCAL compile through (nothing here is in the real policy).
+# A type listed under auto-declared was missing everywhere and got a stub declaration; if it is not AOSP-owned, the real build will fail on it.
+# Written by tools/regen_sepolicy.py
+user/avf=true: auto-declared types=['virtualization_maintenance_service', 'virtualizationmanager', 'crosvm', 'early_virtmgr'] | policycaps stripped=['functionfs_seclabel', 'netlink_xperm'] | nlmsg xperm rules stripped=29
+userdebug/avf=true: auto-declared types=['virtualization_maintenance_service', 'virtualizationmanager', 'crosvm', 'early_virtmgr'] | policycaps stripped=['functionfs_seclabel', 'netlink_xperm'] | nlmsg xperm rules stripped=29

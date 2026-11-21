@@ -55,6 +55,11 @@ defs = dict(mls_num_sens=1, mls_num_cats=1024, target_build_variant=variant, tar
             target_exclude_build_test="false", target_requires_insecure_execmem_for_swiftshader="false",
             target_enforce_debugfs_restriction="true", target_recovery="false", target_flatten_apex="false",
             target_board_api_level=202504, target_flag_RELEASE_AVF_ENABLE_EARLY_VM=avf)
+# Release flags referenced by the Android 17 sepolicy (is_flag_enabled/is_flag_disabled); off except early VM above and the two service flags (their types must exist)
+for _f in ("AISEAL_FRAMEWORK AVF_ENABLE_DEVICE_ASSIGNMENT AVF_ENABLE_LLPVM_CHANGES AVF_ENABLE_MICROFUCHSIA AVF_ENABLE_NETWORK "
+           "AVF_SUPPORT_CUSTOM_VM_WITH_PARAVIRTUALIZED_DEVICES HARDWARE_BLUETOOTH_RANGING_SERVICE RANGING_STACK READ_FROM_NEW_STORAGE "
+           "SEPOLICY_RESTRICT_KERNEL_KEYRING_SEARCH SUPERVISION_SERVICE TELEPHONY_MODULE UNLOCKED_STORAGE_API").split():
+    defs.setdefault(f"target_flag_RELEASE_{_f}", "true" if _f in ("SUPERVISION_SERVICE", "RANGING_STACK") else "false")
 # Lineage device/lineage/sepolicy/qcom/sepolicy.mk BOARD_SEPOLICY_M4DEFS
 for kv in ("custom_ab_block_device=vendor_custom_ab_block_device display_vendor_data_file=vendor_display_vendor_data_file "
            "hal_gnss_qti=vendor_hal_gnss_qti hal_perf_default=vendor_hal_perf_default location_domain=vendor_location "

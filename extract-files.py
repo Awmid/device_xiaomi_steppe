@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import os
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -128,13 +130,22 @@ blob_fixups: blob_fixups_user_type = {
             'android.hardware.graphics.allocator-V1-ndk.so',
             'android.hardware.graphics.allocator-V2-ndk.so',
         ),
-    # Wi-Fi Display (same patches as peridot; both blobs link libgui/libinput/libbinder, verified in the dump)
-    'system_ext/lib64/libwfdmmsrc_system.so': blob_fixup()
-        .add_needed('libgui_shim.so'),
-    'system_ext/lib64/libwfdnative.so': blob_fixup()
-        .add_needed('libbinder_shim.so')
-        .add_needed('libinput_shim.so'),
+    # Android 17 libc/seccomp: atfwd calls lseek (peridot lineage-24.0, "Let some qcom stuff use lseek syscall"; qesdksec does not exist on steppe)
+    'vendor/etc/seccomp_policy/atfwd@2.0.policy': blob_fixup()
+        .add_line_if_missing('lseek: 1'),
+    # Wi-Fi Display, as on peridot lineage-24.0: the A17 blobs already link libgui/libinput/libbinder/libui (verified in the dump),
+    # so the A16 libgui/libbinder/libinput shims are gone. libwfdservice still links audio.common.types V4, A17 AOSP ships V5.
+    'system_ext/lib64/libwfdservice.so': blob_fixup()
+        .replace_needed(
+            'android.media.audio.common.types-V4-cpp.so',
+            'android.media.audio.common.types-V5-cpp.so',
+        ),
 }  # fmt: skip
+
+# WfdCommon.jar needs RemoteDisplay.listen() overload for the A17 framework (blob-patches/WfdCommon.patch, same as peridot lineage-24.0).
+# apktool needs Java; set STEPPE_SKIP_WFD_PATCH=1 on a machine without it (the jar is then stock and WFD will not work on A17).
+if not os.environ.get('STEPPE_SKIP_WFD_PATCH'):
+    blob_fixups['system/framework/WfdCommon.jar'] = blob_fixup().apktool_patch('blob-patches/WfdCommon.patch')
 
 
 module = ExtractUtilsModule(

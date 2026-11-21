@@ -232,6 +232,15 @@ on boot
     chown root system /sys/kernel/qts/primary/trusted_touch_type
     chown root system /sys/kernel/qts/primary/trusted_touch_device_path
 
+    chown system system /sys/kernel/low_lat_mem/predo
+    chmod 0664 /sys/kernel/low_lat_mem/predo
+    chown system system /sys/kernel/low_lat_mem/start
+    chmod 0664 /sys/kernel/low_lat_mem/start
+    chown system system /sys/kernel/low_lat_mem/enable
+    chmod 0664 /sys/kernel/low_lat_mem/enable
+    chown system system /sys/kernel/low_lat_mem/dfx/enable
+    chmod 0664 /sys/kernel/low_lat_mem/dfx/enable
+
     chown root system /sys/kernel/qts/secondary/trusted_touch_enable
     chown root system /sys/kernel/qts/secondary/trusted_touch_event
     chown root system /sys/kernel/qts/secondary/trusted_touch_type

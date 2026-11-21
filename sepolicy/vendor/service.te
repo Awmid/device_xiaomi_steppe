@@ -20,6 +20,7 @@ type hal_mlipay_service, hal_service_type, protected_service, service_manager_ty
 type hal_mrm_service, hal_service_type, protected_service, service_manager_type;
 type hal_mtdservice_service, hal_service_type, protected_service, service_manager_type;
 type hal_tidaservice_service, hal_service_type, protected_service, service_manager_type;
+type hal_uniperf_service, hal_service_type, protected_service, service_manager_type;
 type hal_vsimapp_service, hal_service_type, protected_service, service_manager_type;
 type tmsese_aidl_service, hal_service_type, service_manager_type;
 type tmsese_hwservice, hwservice_manager_type;

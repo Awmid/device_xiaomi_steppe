@@ -53,6 +53,7 @@
 /data/vendor/mpamsvc(/.*)? u:object_r:vendor_mpam_data_file:s0
 /data/vendor/thermal(/.*)?                           u:object_r:thermal_data_file:s0
 /data/vendor/wifi/cfr(/.*)?                                         u:object_r:vendor_wifi_cfr_file:s0
+/vendor/bin/hw/vendor.xiaomi.hardware.uniperf-service u:object_r:hal_uniperf_default_exec:s0
 /mnt/product/vm-persist(/.*)?                                              u:object_r:mnt_vendor_vm_file:s0
 /data/vendor/io_monitor(/.*)?                           u:object_r:data_io_monitor_file:s0
 /sys/kernel/fastrpc/nsp[0-9]+/pids_remote_sessions                          u:object_r:vendor_sysfs_npu_pids_remote_sessions:s0
@@ -69,12 +70,14 @@
 /dev/smd8                          u:object_r:vendor_radio_smd_device:s0
 /dev/txpb                                       u:object_r:vendor_txpb_device:s0
 /dev/mtd0                                               u:object_r:mtdblock_device:s0
+/dev/xr_fbt           u:object_r:xr_fbt_device:s0
 /dev/spiuwb                           u:object_r:vendor_spiuwb_device:s0
 /dev/oemvm_cma                                  u:object_r:vendor_qcvm_device:s0
 /dev/goodix_fp                      u:object_r:fingerprint_device:s0
 /vendor/bin/ppd                 u:object_r:vendor_ppd_exec:s0
 /dev/io_monitor                                     u:object_r:io_monitor_device:s0
 /dev/trustedvm_cma                              u:object_r:vendor_qcvm_device:s0
+/dev/xr_perf_actuator u:object_r:perf_actuator_device:s0
 /proc/tmsdev/shutdown u:object_r:tmsdev_proc_file:s0
 /dev/block/by-name/ffu                             u:object_r:ffu_partition:s0
 /vendor/bin/diag-router         u:object_r:vendor_diag-router_exec:s0
@@ -114,6 +117,7 @@ sys/kernel/hardware_info_to_dump/hardw_info               u:object_r:vendor_sysf
 /sys/class/tty/ttyHS0/device/hs_uart_operation                           u:object_r:vendor_sysfs_bt:s0
 /vendor/bin/vendor\.qti\.qtvm\.proxyclient-service                                u:object_r:vendor_qvirt_proxyclient_exec:s0
 /sys/devices/virtual/touch/touch_dev/palm_sensor      u:object_r:sysfs_tp_virtual_prox:s0
+/sys/module/dynamic_readahead/parameters/fault_around u:object_r:sysfs_dynamic_fault_around:s0
 /sys/class/thermal/thermal_message/market_download_limit                 u:object_r:sys_thermal_market_download_limit:s0
 /vendor/bin/hw/android\.hardware\.security\.secretkeeper-service-qti		     u:object_r:vendor_hal_secretkeeper_qti_exec:s0
 /sys/devices/virtual/thermal/thermal_message/market_download_limit       u:object_r:sys_thermal_market_download_limit:s0
