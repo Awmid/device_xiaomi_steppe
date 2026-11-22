@@ -4,8 +4,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-import os
-
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -142,10 +140,8 @@ blob_fixups: blob_fixups_user_type = {
         ),
 }  # fmt: skip
 
-# WfdCommon.jar needs RemoteDisplay.listen() overload for the A17 framework (blob-patches/WfdCommon.patch, same as peridot lineage-24.0).
-# apktool needs Java; set STEPPE_SKIP_WFD_PATCH=1 on a machine without it (the jar is then stock and WFD will not work on A17).
-if not os.environ.get('STEPPE_SKIP_WFD_PATCH'):
-    blob_fixups['system/framework/WfdCommon.jar'] = blob_fixup().apktool_patch('blob-patches/WfdCommon.patch')
+# WfdCommon.jar needs no patch on A17: the stock A17 jar already has the 4-argument ExtendedRemoteDisplay.listen() that the A17 framework calls
+# (peridot's blob-patches/WfdCommon.patch only adds that overload to the older jar it ships, checked by unpacking the A17 jar with apktool).
 
 
 module = ExtractUtilsModule(
