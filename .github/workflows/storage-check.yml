@@ -24,7 +24,7 @@ on:
         default: true
       min_free_gb:
         description: "Abort the sync if free disk on / drops below this (GB)"
-        default: "15"
+        default: "3"
         required: true
 
 jobs:
@@ -71,15 +71,19 @@ jobs:
           echo "=== DISK SPACE AFTER CLEANUP ==="
           df -h /
 
-      - name: 5. Add swap
+      - name: 5. Swap without using disk (zram), drop the preinstalled swapfile
         run: |
-          # Soong analysis on a 16 GB runner needs more than the default 3 GB swap.
-          # This runner image has no separate /mnt disk, so the swapfile goes on / when /mnt is not a mount point.
-          if mountpoint -q /mnt; then SWAPFILE=/mnt/swapfile; else SWAPFILE=/swapfile2; fi
-          sudo fallocate -l 12G "$SWAPFILE"
-          sudo chmod 600 "$SWAPFILE"
-          sudo mkswap "$SWAPFILE"
-          sudo swapon "$SWAPFILE"
+          # First run: a 12 GB disk swapfile ate disk the sync needed (the shallow tree is ~100 GB). Use compressed RAM swap instead.
+          sudo swapoff -a || true
+          sudo rm -f /swapfile
+          if sudo modprobe zram 2>/dev/null && [ -e /sys/block/zram0 ]; then
+            echo zstd | sudo tee /sys/block/zram0/comp_algorithm >/dev/null || true
+            echo 12G | sudo tee /sys/block/zram0/disksize >/dev/null
+            sudo mkswap /dev/zram0 && sudo swapon -p 100 /dev/zram0
+          else
+            echo "zram not available, falling back to a 4G swapfile on /"
+            sudo fallocate -l 4G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+          fi
           free -g
           df -h / | tail -1
 
@@ -113,7 +117,7 @@ jobs:
         run: |
           mkdir -p "$LINEAGE_DIR" && cd "$LINEAGE_DIR"
           repo init -u https://github.com/LineageOS/android.git -b "${{ inputs.lineage_branch }}" \
-            --git-lfs --no-clone-bundle --depth=1 < /dev/null
+            --git-lfs --no-clone-bundle --depth=1 -g default,-darwin < /dev/null
           mkdir -p .repo/local_manifests
           cp "$GITHUB_WORKSPACE/steppe-src/local_manifests/steppe.xml" .repo/local_manifests/steppe.xml
           grep -c '<project' .repo/local_manifests/steppe.xml
@@ -126,8 +130,10 @@ jobs:
           # shallow depth comes from "repo init --depth=1"; "repo sync" itself has no --depth option
           repo sync -c --no-tags --no-clone-bundle --optimized-fetch --force-sync -j8 < /dev/null &
           SYNC_PID=$!
+          n=0
           while kill -0 "$SYNC_PID" 2>/dev/null; do
             avail=$(df --output=avail -BG / | tail -1 | tr -dc '0-9')
+            n=$((n+1)); [ $((n % 3)) -eq 0 ] && echo "[$(date +%T)] free disk: ${avail}G, projects synced: $(ls -d .repo/project-objects/*/ .repo/project-objects/*/*/ 2>/dev/null | wc -l)"
             if [ "$avail" -lt "${{ inputs.min_free_gb }}" ]; then
               echo "::error::free disk fell to ${avail}G (limit ${{ inputs.min_free_gb }}G) during sync, aborting"
               kill "$SYNC_PID" 2>/dev/null || true
