@@ -71,17 +71,17 @@ jobs:
           echo "=== DISK SPACE AFTER CLEANUP ==="
           df -h /
 
-      - name: 5. Add swap on the temporary disk
+      - name: 5. Add swap
         run: |
-          # Soong analysis on a 16 GB runner needs more than the default swap
-          if mountpoint -q /mnt; then
-            sudo swapoff -a || true
-            sudo fallocate -l 20G /mnt/swapfile
-            sudo chmod 600 /mnt/swapfile
-            sudo mkswap /mnt/swapfile
-            sudo swapon /mnt/swapfile
-          fi
+          # Soong analysis on a 16 GB runner needs more than the default 3 GB swap.
+          # This runner image has no separate /mnt disk, so the swapfile goes on / when /mnt is not a mount point.
+          if mountpoint -q /mnt; then SWAPFILE=/mnt/swapfile; else SWAPFILE=/swapfile2; fi
+          sudo fallocate -l 12G "$SWAPFILE"
+          sudo chmod 600 "$SWAPFILE"
+          sudo mkswap "$SWAPFILE"
+          sudo swapon "$SWAPFILE"
           free -g
+          df -h / | tail -1
 
       - name: 6. Check out this repo (for local_manifests/steppe.xml)
         if: ${{ inputs.sync }}
@@ -123,7 +123,8 @@ jobs:
         run: |
           cd "$LINEAGE_DIR"
           df -h / | tail -1
-          repo sync -c --depth=1 --no-tags --no-clone-bundle --optimized-fetch --force-sync -j8 < /dev/null &
+          # shallow depth comes from "repo init --depth=1"; "repo sync" itself has no --depth option
+          repo sync -c --no-tags --no-clone-bundle --optimized-fetch --force-sync -j8 < /dev/null &
           SYNC_PID=$!
           while kill -0 "$SYNC_PID" 2>/dev/null; do
             avail=$(df --output=avail -BG / | tail -1 | tr -dc '0-9')
