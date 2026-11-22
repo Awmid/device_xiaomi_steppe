@@ -4,6 +4,10 @@ name: Check Runner Storage
 # that cover the steppe branches: Soong analysis (m nothing) and the real sepolicy build (m selinux_policy).
 # This is NOT a full ROM build: Lineage asks for ~400 GB / 64 GB RAM, the runner has far less.
 #
+# MEASURED 2026-11-22: this does NOT fit on a free GitHub runner. After cleanup the runner had 129 GB free; a shallow
+# `repo sync -c` (init --depth=1, -g default,-darwin) used 127 GB and was still not finished when free disk hit 2 GB.
+# So the sync input defaults to false; use this workflow only for the disk/RAM report unless the runner gets a bigger disk.
+#
 # Run it from the branch you want to test (the "Use workflow from" dropdown), e.g. lineage-24.0.
 # The sync aborts early when free disk drops under min_free_gb, so a too-big tree fails fast.
 
@@ -15,9 +19,9 @@ on:
         default: "lineage-24.0"
         required: true
       sync:
-        description: "Sync the source tree and measure its size (false = only the disk and RAM report)"
+        description: "Sync the source tree (does NOT fit on a free runner, see the note at the top of the file)"
         type: boolean
-        default: true
+        default: false
       run_checks:
         description: "After the sync run: breakfast steppe, m nothing, m selinux_policy"
         type: boolean
