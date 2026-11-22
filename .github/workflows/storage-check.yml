@@ -63,13 +63,24 @@ jobs:
           sudo rm -rf /opt/google /opt/microsoft
           sudo rm -rf /usr/local/share/boost
           sudo rm -rf /usr/local/share/chromium
+          # second round: language toolchains and cloud CLIs the sync/build does not use (names from the ubuntu-22.04 runner image)
+          sudo rm -rf /usr/local/.ghcup /home/linuxbrew /usr/local/share/powershell /usr/local/share/vcpkg
+          sudo rm -rf /usr/lib/jvm /usr/lib/google-cloud-sdk /usr/lib/mono /usr/lib/firefox
+          sudo rm -rf /usr/share/az_* /opt/az /usr/local/aws-cli /usr/local/aws-sam-cli /usr/share/sbt /usr/share/gradle-* /usr/share/kotlin
+          sudo rm -rf /usr/local/n /opt/pipx /usr/local/lib/node_modules /usr/local/share/.cache
+          sudo rm -rf /home/runner/.rustup /home/runner/.cargo /home/runner/.dotnet /home/runner/.nvm /home/runner/.cache
+          sudo rm -rf /var/lib/mysql /var/lib/postgresql
           sudo apt-get clean
+          sudo rm -rf /var/lib/apt/lists/* /var/cache/apt/*
           sudo docker system prune -af
+          sudo docker image prune -af
 
       - name: 4. Check disk space after cleanup
         run: |
           echo "=== DISK SPACE AFTER CLEANUP ==="
           df -h /
+          echo "=== WHAT IS STILL USING SPACE (depth 2, one filesystem) ==="
+          sudo du -xh --max-depth=2 / 2>/dev/null | sort -hr | head -n 45
 
       - name: 5. Swap without using disk (zram), drop the preinstalled swapfile
         run: |
