@@ -53,7 +53,7 @@
   <project path="hardware/qcom-caf/common"
            name="hardware_qcom-caf_common"
            remote="awmid"
-           revision="lineage-23.2"
+           revision="lineage-23.2-undone"
            groups="qcom">
     <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
     <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
@@ -74,14 +74,14 @@
   <!--
     OPTIONAL, disabled: only if the first build/`m selinux_policy` fails with a genfscon syntax error on
     generic/vendor/canoe/genfs_contexts (Qualcomm's canoe file has one genfscon path without a leading "/").
-    Fix = one-line commit on branch lineage-23.2-caf-sm8750-steppe (made locally in the sepolicy_vndr clone; push it to
+    Fix = one-line commit on branch lineage-23.2-caf-sm8750-steppe-undone (made locally in the sepolicy_vndr clone; push it to
     Awmid/android_device_qcom_sepolicy_vndr first). Needs a repo version whose <remove-project> supports `path`
     (otherwise use TARGET_SEPOLICY_DIR := sun in BoardConfig.mk instead).
   <remove-project name="LineageOS/android_device_qcom_sepolicy_vndr" path="device/qcom/sepolicy_vndr/sm8750" />
   <project path="device/qcom/sepolicy_vndr/sm8750"
            name="android_device_qcom_sepolicy_vndr"
            remote="awmid"
-           revision="lineage-23.2-caf-sm8750-steppe"
+           revision="lineage-23.2-caf-sm8750-steppe-undone"
            groups="qcom" />
   -->
 </manifest>

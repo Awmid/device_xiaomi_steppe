@@ -25,7 +25,7 @@ LineageOS 23.2 (Android 16) device tree for the Redmi 17 5G, Snapdragon 4 Gen 5 
 | `device_xiaomi_steppe` (this repo) | `lineage-23.2-undone` | BoardConfig, makefiles, props, rootdir, VINTF, sepolicy, tools |
 | `device_xiaomi_steppe_kernel` | `main` | Prebuilt kernel, DTBs, DTBO, GKI modules, kernel headers |
 | `vendor_xiaomi_steppe` | `main` | Extracted proprietary blobs |
-| `hardware_qcom-caf_common` (fork) | `lineage-23.2` | LineageOS qcom-caf common plus `malabar` added to the UM 6.6 family |
+| `hardware_qcom-caf_common` (fork) | `lineage-23.2-undone` | LineageOS qcom-caf common plus `malabar` added to the UM 6.6 family |
 
 The manifest is at `local_manifests/steppe.xml` and is versioned in this repo. On the first sync, download the raw file into `.repo/local_manifests/` (the command is in the file header), because `repo` cannot read it from a project it has not synced yet.
 
