@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Steppe (Redmi 17 5G) - LineageOS 23.2 / Android 16 build VM bootstrap.
+# Steppe (Redmi 17 5G) - LineageOS 24.0 / Android 17 build VM bootstrap.
 # Tested target: fresh Ubuntu 22.04 LTS VM (Google Cloud), >=8 vCPU, >=32 GB RAM, >=400 GB disk (balanced PD is fine).
 # Usage:  bash vm-build-setup.sh deps     # once: packages, repo tool, git identity, swap
-#         bash vm-build-setup.sh sync     # repo init (lineage-23.2) + local manifest + repo sync
+#         bash vm-build-setup.sh sync     # repo init (lineage-24.0) + local manifest + repo sync
 #         bash vm-build-setup.sh recovery # breakfast + mka recoveryimage (proves the tree compiles; do this first)
 #         bash vm-build-setup.sh rom      # full userdebug ROM; set STEPPE_PERMISSIVE=true for bring-up
-# Rule: every reference branch is lineage-23.2 (NOT the lineage-24.0 default of the Lineage manifest).
+# Rule: every reference branch is lineage-24.0 (the A16 branch lineage-23.2-undone is parked and not built).
 set -euo pipefail
 
 SRC="${SRC:-$HOME/android/lineage}"
-BRANCH="lineage-23.2"
-MANIFEST_URL="https://raw.githubusercontent.com/Awmid/device_xiaomi_steppe/lineage-23.2-undone/local_manifests/steppe.xml"
+BRANCH="lineage-24.0"
+MANIFEST_URL="https://raw.githubusercontent.com/Awmid/device_xiaomi_steppe/lineage-24.0/local_manifests/steppe.xml"
 JOBS="${JOBS:-$(nproc)}"
 
 deps() {
