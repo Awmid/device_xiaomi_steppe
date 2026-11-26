@@ -74,8 +74,8 @@
   <!--
     OPTIONAL, disabled: only if the first build/`m selinux_policy` fails with a genfscon syntax error on
     generic/vendor/canoe/genfs_contexts (Qualcomm's canoe file has one genfscon path without a leading "/").
-    Fix = one-line commit on branch lineage-24.0-caf-sm8750-steppe (made locally in the sepolicy_vndr clone; push it to
-    Awmid/android_device_qcom_sepolicy_vndr first). Needs a repo version whose <remove-project> supports `path`
+    Fix = one-line commit on branch lineage-24.0-caf-sm8750-steppe (already pushed to
+    Awmid/android_device_qcom_sepolicy_vndr, commit bb0f855e). To use it, just uncomment the block below. Needs a repo version whose <remove-project> supports `path`
     (otherwise use TARGET_SEPOLICY_DIR := sun in BoardConfig.mk instead).
   <remove-project name="LineageOS/android_device_qcom_sepolicy_vndr" path="device/qcom/sepolicy_vndr/sm8750" />
   <project path="device/qcom/sepolicy_vndr/sm8750"

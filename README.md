@@ -56,7 +56,7 @@ Lineage 24.0 ships no qcom-caf platform for `malabar`. The forked `hardware_qcom
   - AVB hashtrees
   - missing Qualcomm techpack UAPI headers in `kernel-headers/`
 - **sepolicy** is generated and untested on a device. Rules that Qualcomm's `canoe` policy already covers are not regenerated, so if the stock BSP is newer there will be runtime denials. The `unsignedhexlpservice` access to the DSP device is removed because it violates a Qualcomm neverallow.
-- **canoe genfs path:** Qualcomm's `canoe` `genfs_contexts` has a path without a leading slash that `checkpolicy` rejects. A one-line fix exists as a local, unpushed branch. Use it, or switch to `TARGET_SEPOLICY_DIR := sun`, only if the real build fails there.
+- **canoe genfs path:** Qualcomm's `canoe` `genfs_contexts` has a path without a leading slash that `checkpolicy` rejects. A one-line fix is already pushed as branch `lineage-24.0-caf-sm8750-steppe` of `Awmid/android_device_qcom_sepolicy_vndr` (commit `bb0f855e`). Use it, or switch to `TARGET_SEPOLICY_DIR := sun`, only if the real build fails there.
 - **Firmware:** `proprietary-firmware.txt` exists but is switched off. The dump contains no firmware images apart from `tz.img`. Never ship `abl`, `xbl` or `xbl_config` in a test OTA.
 - **Gralloc flags** `GRALLOC_HANDLE_HAS_RESERVED_SIZE` and `CUSTOM_CONTENT_MD_RESERVED_SIZE` are left at their defaults and need runtime confirmation.
 - **AVB chain key:** after a build, check that the built `vbmeta.img` shows the stock chained key (sha1 starts `85f7b343fdc4`). Vbmeta is built with verification disabled (`--flags 3`) and test keys on purpose.
