@@ -1,4 +1,4 @@
-# Unpinned blobs from missi-user 17 CP2A.260605.016 OS4.0.3.0.XAVMIXM release-keys (vendor partition still BQ2A.260402.002 / Android 16 vendor API 36)
+# Unpinned blobs from missi-user 17 CP2A.260605.016 OS4.0.6.0.XAVMIXM release-keys (vendor partition still BQ2A.260402.002 / Android 16 vendor API 36)
 
 # ACDB
 vendor/etc/acdbdata/IDP_UPD/IDP_UPD_acdb_cal.acdb
@@ -1432,6 +1432,14 @@ vendor/lib64/vendor.qti.qesdhal@1.2.so;MODULE_SUFFIX=_vendor
 vendor/lib64/vendor.qti.qesdhal@1.3.so
 vendor/lib64/vendor.qti.qesdsys-V3-ndk.so
 vendor/lib64/vendor.qti.qesdsys-V4-ndk.so
+
+# QSPA
+vendor/bin/vendor.qti.qspa-service
+vendor/etc/init/qspa_vendor.rc
+vendor/etc/init/vendor.qti.qspa-service.rc
+vendor/etc/qspa_application_packages.xml
+vendor/etc/vintf/manifest/vendor.qti.qspa-service.xml
+vendor/lib64/vendor.qti.hardware.qspa-V1-ndk.so
 
 # QSPM
 system_ext/lib64/vendor.qti.qspmhal-V1-ndk.so
