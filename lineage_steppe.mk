@@ -22,5 +22,5 @@ PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="missi-user 17 CP2A.260605.016 OS4.0.3.0.XAVMIXM release-keys" \
-    BuildFingerprint=Redmi/steppe_global/steppe:17/CP2A.260605.016/OS4.0.3.0.XAVMIXM:user/release-keys
+    BuildDesc="steppe-user 17 CP2A.260605.016 OS4.0.6.0.XAVMIXM release-keys" \
+    BuildFingerprint=Redmi/steppe_global/steppe:17/CP2A.260605.016/OS4.0.6.0.XAVMIXM:user/release-keys

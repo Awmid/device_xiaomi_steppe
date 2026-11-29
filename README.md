@@ -18,7 +18,7 @@ LineageOS 24.0 (Android 17) device tree for the Redmi 17 5G, Snapdragon 4 Gen 5 
 | Boot scheme | Header v4, `vendor_boot` ramdisk (LZ4), `init_boot`, separate `recovery` partition |
 | Partitions | Virtual A/B with compression, `super` = 10200547328 bytes, filesystems EROFS (matches stock) |
 | Display | 320 dpi |
-| Stock reference | `OS4.0.3.0.XAVMIXM` global OTA (Android 17, `CP2A.260605.016`); its vendor partition is still `BQ2A.260402.002` / `OS4.0.1.1` |
+| Stock reference | `OS4.0.6.0.XAVMIXM` global OTA (Android 17, `CP2A.260605.016`); its vendor partition is `BQ2A.260402.002` (Android 16 vendor API), built as `OS4.0.6.0.XAVMI` |
 
 ## Repositories
 
@@ -65,7 +65,7 @@ Lineage 24.0 ships no qcom-caf platform for `malabar`. The forked `hardware_qcom
 
 ## Before any test boot
 
-1. **Update the phone to `OS4.0.3.0.XAVMIXM`.** All blobs and the kernel prebuilts come from that build, and a phone on an older build does not match them.
+1. **Update the phone to `OS4.0.6.0.XAVMIXM`.** All blobs, the dtbo and the DTBs come from that build, and a phone on an older build (for example 4.0.3) does not match them.
 2. **Respect anti-rollback.** `fastboot` reports `anti:1`. Never flash firmware or images from a different build than the one installed.
 3. **Make extra sure the `recovery` isnt added in OTA partition flashing in the first tests.** you need a working safety net for anything going wrong
 

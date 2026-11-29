@@ -85,7 +85,7 @@ BOARD_KERNEL_CMDLINE := \
     erofs.reserved_pages=64 \
     bootconfig
 
-# Verified from `adb shell getprop` (ro.boot.*) and cross-checked against the bootconfig block of the stock vendor_boot.img (OS3.0.313.0)
+# Verified from `adb shell getprop` (ro.boot.*) and cross-checked against the bootconfig block of the stock vendor_boot.img (OS3.0.313.0; vendor_boot ramdisk and bootconfig are unchanged in OS4.0.6.0)
 # usb.dwc3_msm, hypervisor.protected_vm.supported and vendor.qspa are present in stock vendor_boot's bootconfig.
 # vendor.qspa=true gates init.qcrild.sh and the qspa_vendor.rc imports; the per-subsystem ro.boot.vendor.qspa.* values come from the bootloader.
 BOARD_BOOTCONFIG := \

@@ -1,4 +1,4 @@
-# Firmware partitions of steppe OS3.0.313.0.WAVMIXM (steppe_global-ota_full-OS3.0.313.0.WAVMIXM)
+# Firmware partitions of steppe OS4.0.6.0.XAVMIXM (steppe_global-ota_full-OS4.0.6.0.XAVMIXM-user-17.0). Same 19 names as in the OS3.0.313 payload; all 19 re-checked against the 4.0.6 payload (2026-11-28)
 # Names come from the OTA payload (dump all_files.txt temp_raw_images/). pvmfw, mi_ext and the boot/dtbo/vbmeta
 # images are not firmware. The images themselves are NOT in the dump yet: extract them from payload.bin into the
 # dump root, then set add_firmware_proprietary_file=True in extract-files.py and re-run it.
