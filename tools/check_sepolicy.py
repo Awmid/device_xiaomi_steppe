@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Local neverallow check for the steppe sepolicy (no AOSP tree needed).
 
-Builds ONE monolithic policy.conf from: lineage-23.2 system sepolicy, QSSI, Lineage, sepolicy_vndr (sm8750/canoe)
+Builds ONE monolithic policy.conf from: lineage-24.0 system sepolicy, QSSI, Lineage, sepolicy_vndr (sm8750/canoe)
 and this device's sepolicy/vendor, then runs checkpolicy (which enforces neverallow rules).
 Approximation of the real build (single monolithic policy, checkpolicy 3.5 from Ubuntu, not Android's split plat/vendor flow).
 
@@ -12,9 +12,9 @@ import os, re, sys, glob, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Layout (override with env vars): <TREE>/device_xiaomi_steppe (this repo) and <TREE>/android_device_qcom_sepolicy_vndr side by side;
-# <REF>/{syssep,qssisep,linsep} = lineage-23.2 clones of android_system_sepolicy, device_qcom_sepolicy, device_lineage_sepolicy.
+# <REF>/{syssep,qssisep,linsep} = lineage-24.0 clones of android_system_sepolicy, device_qcom_sepolicy, device_lineage_sepolicy.
 TREE = os.environ.get("STEPPE_TREE", os.path.dirname(os.path.dirname(HERE)))
-REF = os.environ.get("STEPPE_REF", os.path.join(os.path.dirname(TREE), "reference lineage-23.2 sepolicy"))
+REF = os.environ.get("STEPPE_REF", os.path.join(os.path.dirname(TREE), "reference lineage-24.0 sepolicy"))
 SYS, QSSI, LIN = f"{REF}/syssep", f"{REF}/qssisep", f"{REF}/linsep"
 VNDR = f"{TREE}/android_device_qcom_sepolicy_vndr"
 OURS = os.path.join(os.path.dirname(HERE), "sepolicy", "vendor")

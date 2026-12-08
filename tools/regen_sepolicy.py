@@ -17,10 +17,10 @@ import os, re, subprocess, sys, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEV = os.path.dirname(HERE)
 # Layout (override with env vars): <TREE> holds this repo and android_device_qcom_sepolicy_vndr side by side;
-# STEPPE_REF = dir with syssep/ qssisep/ linsep/ (lineage-23.2 clones); STEPPE_DUMP = unpacked stock OTA dump (REQUIRED).
+# STEPPE_REF = dir with syssep/ qssisep/ linsep/ (lineage-24.0 clones); STEPPE_DUMP = unpacked stock OTA dump (REQUIRED).
 TREE = os.environ.get("STEPPE_TREE", os.path.dirname(DEV))
 DUMP = os.environ.get("STEPPE_DUMP") or sys.exit("set STEPPE_DUMP to the unpacked stock OTA dump directory")
-REF = os.environ.get("STEPPE_REF", os.path.join(os.path.dirname(TREE), "reference lineage-23.2 sepolicy"))
+REF = os.environ.get("STEPPE_REF", os.path.join(os.path.dirname(TREE), "reference lineage-24.0 sepolicy"))
 OUT = f"{DEV}/sepolicy/vendor"
 work = os.path.expanduser(sys.argv[sys.argv.index("--work") + 1]) if "--work" in sys.argv else os.path.expanduser("~/sepol_out")
 COMBOS = [("user", "true"), ("userdebug", "true"), ("user", "false"), ("userdebug", "false")]
