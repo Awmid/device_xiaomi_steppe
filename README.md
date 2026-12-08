@@ -1,6 +1,6 @@
 # Device tree for Redmi 17 5G (`steppe`)
 
-LineageOS 24.0 (Android 17) device tree for the Redmi 17 5G, Snapdragon 4 Gen 5 (`SM4850`, platform `malabar`). This is the `lineage-24.0` branch; the Android 16 tree is the `lineage-23.2-undone` branch. The stock Android 17 firmware still carries an Android 16 vendor partition (vendor API level 36, same GKI `android16-6.12` kernel branch), so the hardware side is nearly unchanged from the Android 16 tree.
+LineageOS 24.0 (Android 17) device tree for the Redmi 17 5G, Snapdragon 4 Gen 5 (`SM4850`, platform `malabar`). This is the `lineage-24.0` branch. The stock Android 17 firmware still carries an Android 16 vendor partition (vendor API level 36, same GKI `android16-6.12` kernel branch), so the hardware side is nearly unchanged from the Android 16 tree.
 
 > **Status: early development. Nothing has been built or booted yet.**
 > Everything below was checked statically (file-by-file comparison against the stock firmware dump, a local sepolicy compile, VINTF and Makefile reference checks). No ROM source has been synced and the bootloader is still locked, so there is no runtime evidence of any kind. Treat every "done" as "done on paper".
@@ -31,7 +31,7 @@ LineageOS 24.0 (Android 17) device tree for the Redmi 17 5G, Snapdragon 4 Gen 5 
 
 The manifest is at `local_manifests/steppe.xml` and is versioned in this repo. On the first sync, download the raw file into `.repo/local_manifests/` (the command is in the file header), because `repo` cannot read it from a project it has not synced yet.
 
-References for this branch are the **`lineage-24.0`** branches of the reference trees (Xiaomi `peridot`, Xiaomi `spring`, qcom-caf sm8750). The Android 16 branch keeps using the `lineage-23.2` references.
+References for this branch are the **`lineage-24.0`** branches of the reference trees (Xiaomi `peridot`, Xiaomi `spring`, qcom-caf sm8750).
 
 ## How the Qualcomm side is wired
 
@@ -88,7 +88,7 @@ A free build service is no longer available, so the first-build route is undecid
 
 ## Rules for contributors
 
-- References on this branch are the `lineage-24.0` branches; on the Android 16 branch they are `lineage-23.2`.
+- References on this branch are the `lineage-24.0` branches.
 - Do not dedupe the kernel module load lists. The duplicates are identical to stock.
 - Do not use the security-patch timestamp for AVB rollback indexes. They are pinned to stock.
 - Do not re-add `recovery` to the OTA partition list before the tree is proven working.
